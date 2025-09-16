@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --accent-a: 0 229 255;
+  --accent-b: 255 0 199;
+}
+
+.neon-text { text-shadow: 0 0 6px rgba(0,229,255,0.30), 0 0 12px rgba(255,0,199,0.17); }
+.neon-glow { box-shadow: 0 0 10px rgba(0,229,255,0.23), 0 0 26px rgba(255,0,199,0.14); }
+.neon-border { border-image: linear-gradient(90deg, rgb(var(--accent-a)), rgb(var(--accent-b))) 1; }
+.neon-gradient { background-image: linear-gradient(90deg, rgb(var(--accent-a)), rgb(var(--accent-b))); }
+.neon-ring { outline: 2px solid transparent; box-shadow: 0 0 0 1px rgba(255,255,255,0.04), 0 0 16px rgba(0,229,255,0.15), 0 0 28px rgba(255,0,199,0.11); }
+
+/* Beer Neon Headings */
+.heading-tube { font-family: 'Monoton', sans-serif; text-transform: uppercase; }
+.heading-script { font-family: 'Pacifico','Neonderthaw', cursive; }
+.neon-yellow { color:#FFE066; text-shadow:0 0 6px rgba(255,224,102,0.35),0 0 14px rgba(255,224,102,0.20); }
+.neon-pink   { color:#FF4DDE; text-shadow:0 0 6px rgba(255,77,222,0.40), 0 0 14px rgba(255,77,222,0.23); }
+.neon-cyan   { color:#00E5FF; text-shadow:0 0 6px rgba(0,229,255,0.40),  0 0 14px rgba(0,229,255,0.23); }
+.neon-lime   { color:#7CFF7C; text-shadow:0 0 6px rgba(124,255,124,0.40),0 0 14px rgba(124,255,124,0.23); }
+.neon-orange { color:#FFA94D; text-shadow:0 0 6px rgba(255,169,77,0.40), 0 0 14px rgba(255,169,77,0.23); }
+.neon-violet { color:#9D4DFF; text-shadow:0 0 6px rgba(157,77,255,0.40), 0 0 14px rgba(157,77,255,0.23); }
+.neon-red    { color:#FF5C5C; text-shadow:0 0 6px rgba(255,92,92,0.40),  0 0 14px rgba(255,92,92,0.23); }
+
+/* Flicker */
+@keyframes neon-flicker {
+  0%{opacity:.95} 2%{opacity:.75} 4%{opacity:1} 8%{opacity:.88} 10%{opacity:1} 14%{opacity:.92} 18%{opacity:1} 22%{opacity:.85} 26%{opacity:1} 100%{opacity:1}
+}
+.flicker { animation: neon-flicker 4.5s infinite steps(60,end); }
+.flicker-slow { animation-duration: 6.5s; }
+.flicker-fast { animation-duration: 3.25s; }
+
+/* QR neon */
+.qr-neon {
+  border: 2px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  box-shadow: 0 0 8px rgba(0,229,255,0.23), 0 0 22px rgba(255,0,199,0.15);
+  animation: qr-pulse 2.8s infinite ease-in-out;
+}
+@keyframes qr-pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.02)} }
+
+/* Hero headline mixed */
+.headline-block {
+  font-family: 'Monoton', sans-serif;
+  text-transform: uppercase;
+  color: #00e5ff;
+  text-shadow: 0 0 8px rgba(0,229,255,0.35), 0 0 18px rgba(0,229,255,0.20);
+}
+.headline-party {
+  font-family: 'Pacifico','Neonderthaw', cursive;
+  color: #FF4D4D;
+  text-shadow: 0 0 8px rgba(255,77,77,0.40), 0 0 18px rgba(255,77,77,0.23);
+}
+@keyframes party-flicker { 0%,19%,21%,23%,25%,54%,56%,100%{opacity:1} 20%,24%,55%{opacity:.3} }
+.party-bounce { animation: party-bounce-in .9s ease forwards, party-flicker 3s infinite ease-in-out 1s; }
+@keyframes party-bounce-in { 0%{transform:scale(.8);opacity:0}60%{transform:scale(1.15);opacity:1}80%{transform:scale(.95)}100%{transform:scale(1)} }
+
+
+/* Reduced neon glow (50% intensity) */
+.neon-glow-sm {
+  text-shadow:
+    0 0 2px rgba(0, 255, 128,0.25),
+    0 0 4px rgba(0, 255, 128,0.20);
+}
